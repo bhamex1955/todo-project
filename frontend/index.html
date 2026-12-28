@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoupled To-Do App (Tasks &amp; History)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>To-Do List</h1>
+      <button type="button" id="stop-app-btn" class="stop-btn" title="Shut down backend server">
+        Stop App
+      </button>
+    </header>
+
+
+    <form id="todo-form" class="todo-form">
+      <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off" required />
+      <input type="date" id="todo-date" aria-label="Due date" />
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Primary Data Source Tabs: todos.json vs todos.history.json vs Both -->
+    <div id="view-group" class="view-group" role="tablist" aria-label="Data source">
+      <button type="button" class="view-btn active" data-view="current">
+        Current Tasks (<span id="current-count">0</span>)
+      </button>
+      <button type="button" class="view-btn" data-view="history">
+        History (<span id="history-count">0</span>)
+      </button>
+      <button type="button" class="view-btn" data-view="both">
+        Both
+      </button>
+    </div>
+
+    <!-- Toolbar for Current Tasks -->
+    <div id="current-toolbar" class="toolbar">
+      <div id="filter-group" class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="sort-btn" class="tool-btn">Sort: Default</button>
+        <button type="button" id="clear-completed-btn" class="tool-btn danger" hidden>
+          Clear Completed
+        </button>
+      </div>
+    </div>
+
+    <div class="sub-toolbar">
+      <span id="task-counter" class="task-counter">0 tasks remaining</span>
+      <button type="button" id="clear-history-btn" class="tool-btn danger" hidden>
+        Clear History
+      </button>
+    </div>
+
+    <p id="status-msg" class="status-msg" aria-live="polite"></p>
+
+    <!-- Current Tasks Section -->
+    <section id="current-section">
+      <h2 id="current-heading" class="section-heading" hidden>Current Tasks (todos.json)</h2>
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
+
+    <!-- History Section -->
+    <section id="history-section" hidden>
+      <h2 id="history-heading" class="section-heading" hidden>History Log (todos.history.json)</h2>
+      <ul id="history-list" class="todo-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+
+</html>

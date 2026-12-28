@@ -3,3 +3,4 @@ dist/
 .angular/
 backend/data/todos.json
 backend/data/todos.history.json
+.vscode/
