@@ -1,0 +1,67 @@
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .filter-btn {
+      background: #f3f4f6;
+      border: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .tool-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 0.3rem 0.65rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #374151;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .tool-btn.active {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    .tool-btn.danger {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .tool-btn.danger:hover {
+      background: #fee2e2;
+    }

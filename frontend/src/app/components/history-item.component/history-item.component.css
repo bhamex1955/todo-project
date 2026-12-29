@@ -1,0 +1,70 @@
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .todo-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .action-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .action-badge.deleted {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .action-badge.created {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .timestamp-text {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .due-badge {
+      font-size: 0.75rem;
+      color: #4b5563;
+      background: #f3f4f6;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .restore-btn {
+      color: #2563eb;
+    }
+
+    .restore-btn:hover {
+      background-color: #dbeafe;
+    }

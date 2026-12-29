@@ -1,0 +1,19 @@
+    <form class="todo-form" (ngSubmit)="handleSubmit()">
+      <input
+        type="text"
+        name="title"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        required
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)"
+      />
+      <input
+        type="date"
+        name="dueDate"
+        aria-label="Due date"
+        [ngModel]="dueDate()"
+        (ngModelChange)="dueDate.set($event)"
+      />
+      <button type="submit">Add</button>
+    </form>

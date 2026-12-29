@@ -1,0 +1,54 @@
+    <li class="todo-item" [class.completed]="todo().completed">
+      @if (isEditing()) {
+        <div class="edit-inputs">
+          <input
+            type="text"
+            class="edit-title-input"
+            [ngModel]="editTitle()"
+            (ngModelChange)="editTitle.set($event)"
+            (keyup.enter)="saveEdit()"
+            (keyup.escape)="cancelEdit()"
+          />
+          <input
+            type="date"
+            class="edit-date-input"
+            [ngModel]="editDueDate()"
+            (ngModelChange)="editDueDate.set($event)"
+          />
+        </div>
+
+        <div class="item-actions">
+          <button type="button" class="action-btn save-btn" (click)="saveEdit()">
+            Save
+          </button>
+          <button type="button" class="action-btn" (click)="cancelEdit()">
+            Cancel
+          </button>
+        </div>
+      } @else {
+        <label class="todo-label">
+          <input
+            type="checkbox"
+            [checked]="todo().completed"
+            (change)="toggle.emit(todo())"
+          />
+          <div class="todo-content">
+            <span class="todo-title">{{ todo().title }}</span>
+            @if (todo().dueDate) {
+              <span class="due-badge" [class.overdue]="isOverdue()">
+                {{ isOverdue() ? 'Overdue: ' + todo().dueDate : 'Due: ' + todo().dueDate }}
+              </span>
+            }
+          </div>
+        </label>
+
+        <div class="item-actions">
+          <button type="button" class="action-btn edit-btn" (click)="startEdit()">
+            Edit
+          </button>
+          <button type="button" class="action-btn delete-btn" (click)="delete.emit(todo().id)">
+            Delete
+          </button>
+        </div>
+      }
+    </li>

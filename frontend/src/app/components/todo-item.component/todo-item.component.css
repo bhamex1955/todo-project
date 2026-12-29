@@ -1,0 +1,104 @@
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .todo-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .todo-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .todo-item.completed .todo-title {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    .due-badge {
+      font-size: 0.75rem;
+      color: #4b5563;
+      background: #f3f4f6;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .due-badge.overdue {
+      color: #b91c1c;
+      background: #fee2e2;
+      font-weight: 500;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .edit-btn {
+      color: #2563eb;
+    }
+
+    .edit-btn:hover {
+      background-color: #dbeafe;
+    }
+
+    .save-btn {
+      color: #059669;
+      font-weight: 600;
+    }
+
+    .save-btn:hover {
+      background-color: #d1fae5;
+    }
+
+    .delete-btn {
+      color: #ef4444;
+    }
+
+    .delete-btn:hover {
+      background-color: #fee2e2;
+    }
+
+    .edit-inputs {
+      display: flex;
+      gap: 0.4rem;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .edit-inputs input[type="text"] {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid #93c5fd;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .edit-inputs input[type="date"] {
+      padding: 0.3rem 0.45rem;
+      border: 1px solid #93c5fd;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }

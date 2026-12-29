@@ -1,0 +1,35 @@
+    <div class="toolbar">
+      <div class="filter-group">
+        @for (tab of filters; track tab.value) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="filter() === tab.value"
+            (click)="filterChange.emit(tab.value)"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+
+      <div class="toolbar-actions">
+        <button
+          type="button"
+          class="tool-btn"
+          [class.active]="sortByDate()"
+          (click)="sortToggle.emit()"
+        >
+          {{ sortByDate() ? 'Sort: Due Date' : 'Sort: Default' }}
+        </button>
+
+        @if (completedCount() > 0) {
+          <button
+            type="button"
+            class="tool-btn danger"
+            (click)="clearCompleted.emit()"
+          >
+            Clear Completed
+          </button>
+        }
+      </div>
+    </div>

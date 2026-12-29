@@ -1,0 +1,135 @@
+<main class="container">
+  @if (store.isStopped()) {
+    <div class="stopped-screen">
+      <h2>Application Stopped</h2>
+      <p>
+        The NestJS backend server has shut down safely and saved all tasks. You may now close this browser tab.
+      </p>
+    </div>
+  } @else {
+    <header class="app-header">
+      <h1>To-Do List</h1>
+      <button
+        type="button"
+        class="stop-btn"
+        title="Shut down backend server"
+        (click)="onStopApp()"
+      >
+        Stop App
+      </button>
+    </header>
+
+    <app-todo-form (addTodo)="onAddTodo($event)" />
+
+    <div class="view-group" role="tablist" aria-label="Data source">
+      <button
+        type="button"
+        class="view-btn"
+        [class.active]="store.viewMode() === 'current'"
+        (click)="setView('current')"
+      >
+        Current Tasks ({{ store.todos().length }})
+      </button>
+      <button
+        type="button"
+        class="view-btn"
+        [class.active]="store.viewMode() === 'history'"
+        (click)="setView('history')"
+      >
+        History ({{ store.history().length }})
+      </button>
+      <button
+        type="button"
+        class="view-btn"
+        [class.active]="store.viewMode() === 'both'"
+        (click)="setView('both')"
+      >
+        Both
+      </button>
+    </div>
+
+    @if (showCurrent()) {
+      <app-todo-toolbar
+        [filter]="store.filter()"
+        [sortByDate]="store.sortByDate()"
+        [completedCount]="store.completedCount()"
+        (filterChange)="store.filter.set($event)"
+        (sortToggle)="store.sortByDate.update(v => !v)"
+        (clearCompleted)="store.clearCompleted()"
+      />
+    }
+
+    <div class="sub-toolbar">
+      @if (showCurrent()) {
+        <span class="task-counter">
+          {{ store.remainingCount() }}
+          {{ store.remainingCount() === 1 ? 'task' : 'tasks' }} remaining
+        </span>
+      } @else {
+        <span></span>
+      }
+
+      @if (showHistory() && store.history().length > 0) {
+        <button
+          type="button"
+          class="tool-btn danger"
+          (click)="store.clearHistory()"
+        >
+          Clear History
+        </button>
+      }
+    </div>
+
+    <p class="status-msg" aria-live="polite">{{ store.error() }}</p>
+
+    @if (store.isLoading()) {
+      <div class="loading-state" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading tasks...</span>
+      </div>
+    } @else {
+      @if (showCurrent()) {
+        <section>
+          @if (store.viewMode() === 'both') {
+            <h2 class="section-heading">Current Tasks (todos.json)</h2>
+          }
+          <ul class="todo-list">
+            @for (todo of store.visibleTodos(); track todo.id) {
+              <app-todo-item
+                [todo]="todo"
+                (toggle)="onToggleTodo($event)"
+                (update)="onUpdateTodo($event)"
+                (delete)="store.removeTodo($event)"
+                (validationError)="store.mutationError.set($event)"
+              />
+            } @empty {
+              <li class="empty-state">
+                {{ store.todos().length === 0 ? 'No current tasks in todos.json.' : 'No ' + store.filter() + ' tasks.' }}
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (showHistory()) {
+        <section>
+          @if (store.viewMode() === 'both') {
+            <h2 class="section-heading">History Log (todos.history.json)</h2>
+          }
+          <ul class="todo-list">
+            @for (entry of store.newestHistoryFirst(); track entry.historyId) {
+              <app-history-item
+                [entry]="entry"
+                (restore)="store.restoreFromHistory($event)"
+              />
+            } @empty {
+              <li class="empty-state">
+                No history entries in todos.history.json yet.
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  }
+</main>
