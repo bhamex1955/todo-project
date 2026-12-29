@@ -1,6 +1,5 @@
-node_module/
+node_modules/
 dist/
 .angular/
 backend/data/todos.json
 backend/data/todos.history.json
-.vscode/
